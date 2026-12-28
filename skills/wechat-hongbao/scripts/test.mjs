@@ -52,7 +52,13 @@ try{
   const mini=await build({bubble:undefined},'v3');
   assert.equal(mini.optional.width,720);
   assert.equal(mini.bubble.forbiddenPixels,0);
-  const red=await sharp(join(dir,'v2/upload/cover.jpg')).extract({left:450,top:1230,width:1,height:1}).raw().toBuffer();
+  const old=join(dir,'legacy');
+  await mkdir(old);
+  for(const [name,legacy] of [['封面图.jpg','cover.jpg'],['封面挂件.png','pendant.png'],['气泡挂件.png','bubble.png']]){
+    await copyFile(join(dir,'v2/upload',name),join(old,legacy));
+  }
+  assert.deepEqual(await run(['verify',old]),hybrid);
+  const red=await sharp(join(dir,'v2/upload/封面图.jpg')).extract({left:450,top:1230,width:1,height:1}).raw().toBuffer();
   [244,86,68].forEach((c,i)=>assert.ok(Math.abs(red[i]-c)<5));
   const src=join(dir,'frames');await mkdir(src);
   await assert.rejects(run(['frames',src,join(dir,'out.zip'),'pendant']),/24/);

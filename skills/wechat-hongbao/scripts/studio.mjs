@@ -2,7 +2,7 @@
 // Build the offline photo tool. All embedded images are original framing assets.
 import fs from 'node:fs/promises';
 import {css,scenes} from './preview.mjs';
-import {inspect} from './pack.mjs';
+import {inspect,uploadNames} from './pack.mjs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -26,7 +26,7 @@ export async function buildStudio(file){
   const markup=s=>s.replace(/src="data:image\/(?:png|jpeg);base64,"/g,'').replace(/<img class="(picture|strip)" [^>]*>/g,'<canvas class="$1" width="957" height="1278"></canvas>');
   const template=(await get('assets/studio.template')).toString();
   const lib='/*\n'+await get('node_modules/fflate/LICENSE')+'\n*/\n'+await get('node_modules/fflate/umd/index.js');
-  const fields={packet:markup(packet),chat:markup(chat),css,source,lib,frames:JSON.stringify(frames)};
+  const fields={uploadNames:JSON.stringify(uploadNames),packet:markup(packet),chat:markup(chat),css,source,lib,frames:JSON.stringify(frames)};
   const page=template.replace(/\{\{(\w+)\}\}/g,(_,k)=>fields[k]);
   await fs.writeFile(file,page,{flag:'wx'});
 }

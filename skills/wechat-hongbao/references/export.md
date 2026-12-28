@@ -72,9 +72,9 @@ node scripts/pack.mjs verify /path/to/out-v1/upload
 
 | 文件 | 像素 | 静态限制 | 用途 |
 | --- | --- | --- | --- |
-| cover.jpg | 957×1278 | 500 KB | 封面图必填，平台也支持 PNG、JPEG |
-| pendant.png | 1053×1746 | 300 KB | 透明，拆开可见，选填 |
-| bubble.png | 480×384 | 300 KB | 透明，聊天可见，选填 |
+| 封面图.jpg | 957×1278 | 500 KB | 封面图必填，平台也支持 PNG、JPEG |
+| 封面挂件.png | 1053×1746 | 300 KB | 透明，拆开可见，选填 |
+| 气泡挂件.png | 480×384 | 300 KB | 透明，聊天可见，选填 |
 
 程序按 1 KB 等于 1000 字节留余量。逐像素回读气泡中间 216 行，即 y 从 96 到 311，任何非零 Alpha 都会报错。上部用 0 至 95，下部用 312 至 383。封面挂件中部不套用此规则。
 
@@ -93,7 +93,7 @@ node scripts/pack.mjs frames /path/to/cover-frames /path/to/cover.zip cover
 金属或玻璃上可选局部反光。lights.json 例子为 `{"frames":48,"lights":[[143,190,76,0.16],[529,80,63,0.33]]}`，每组为 [中心 x, 中心 y, 半径, 在总时长中最亮的时刻比例]。从实物上取坐标，避开文字、金币与腰封，不要照搬到其他原图。该脚本只会生成小范围光点，不会自动让角色眨眼或移动。
 
 ```sh
-node scripts/sparkle.mjs /path/to/upload/pendant.png /path/to/lights.json /path/to/motion
+node scripts/sparkle.mjs /path/to/upload/封面挂件.png /path/to/lights.json /path/to/motion
 ```
 
 动态和静态挂件在同一位置二选一。不要把整个项目或某一张预览图当作动画上传。

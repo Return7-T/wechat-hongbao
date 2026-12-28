@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Render a short specular light pass over chosen positions, at 24 frames/s.
-// Usage: node sparkle.mjs pendant.png lights.json NEW-FOLDER
+// Usage: node sparkle.mjs 封面挂件.png lights.json NEW-FOLDER
 import sharp from 'sharp';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {inspect,run} from './pack.mjs';
 const [file,plan,dest]=process.argv.slice(2);
-if(!file||!plan||!dest)throw Error('用法  node sparkle.mjs pendant.png lights.json 输出目录');
+if(!file||!plan||!dest)throw Error('用法  node sparkle.mjs 封面挂件.png lights.json 输出目录');
 const b=await readFile(file);await inspect(b,'pendant');
 const {lights,frames=48}=JSON.parse(await readFile(plan,'utf8'));
 if(!Number.isInteger(frames)||frames<24||frames>72||!Array.isArray(lights)||!lights.length)throw Error('需 24 至 72 帧和至少一处光点');

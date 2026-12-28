@@ -5,7 +5,7 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
 import {zipSync,unzipSync,strToU8} from 'fflate';
-import {run} from './pack.mjs';
+import {run,uploadNames} from './pack.mjs';
 const json=data=>JSON.stringify(data,null,2)+'\n';
 const check=(bool,msg)=>{if(!bool)throw Error(msg)};
 export async function normalized(input){
@@ -82,10 +82,10 @@ export async function deliver(dir){
   const path=join(dir,'result');
   const report=await run(['build',join(dir,'plan.json'),path]);
   const files={};
-  for(const name of ['upload/cover.jpg','upload/pendant.png','upload/bubble.png','preview.html','report.json',...(report.optional?['optional/bubble-background.jpg']:[])]){
+  for(const name of [...Object.values(uploadNames).map(file=>'upload/'+file),'preview.html','report.json',...(report.optional?['optional/bubble-background.jpg']:[])]){
     files[name]=new Uint8Array(await fs.readFile(join(path,name)));
   }
-  files['说明.txt']=strToU8('upload 内的 cover.jpg 是封面图，pendant.png 是封面挂件，bubble.png 是气泡挂件。预览只供本地检查。'+(report.optional?'另附 optional 气泡背景，需后台支持更换气泡图并符合来源要求。':'聊天使用独立挂件，后台请按预览选取主图区域。')+'请用手机复核遮挡并确认素材授权。');
+  files['说明.txt']=strToU8('打开 upload 文件夹，把封面图.jpg、封面挂件.png、气泡挂件.png 分别上传到微信后台的同名栏位。预览只供本地检查。'+(report.optional?'另附 optional 气泡背景，需后台支持更换气泡图并符合来源要求。':'聊天使用独立挂件，后台请按预览选取主图区域。')+'请用手机复核遮挡并确认素材授权。');
   const zip=zipSync(files,{level:4}),test=unzipSync(zip);
   check(Object.keys(files).every(k=>Buffer.from(test[k]).equals(files[k])),'ZIP 校验失败');
   await fs.writeFile(join(dir,'hongbao.zip'),zip,{flag:'wx'});

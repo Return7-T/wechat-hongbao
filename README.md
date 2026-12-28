@@ -1,6 +1,6 @@
 # 微信异形红包 Skill
 
-说一句想法，或给一张照片，让 Codex 设计微信红包封面、封面挂件和聊天气泡挂件。v1.3 默认自由创作，无需先选模板。
+说一句想法，或给一张照片，让 Codex 设计微信红包封面、封面挂件和聊天气泡挂件。v1.3.1 默认自由创作，无需先选模板。
 
 [下载 Skill 安装包](https://raw.githubusercontent.com/Return7-T/wechat-hongbao/main/dist/wechat-hongbao.zip) · [19 套可复现示例](examples/README.md) · [制作流程](skills/wechat-hongbao/references/automatic.md) · [申请流程](skills/wechat-hongbao/references/platform.md)
 
@@ -55,11 +55,13 @@ node skills/wechat-hongbao/scripts/pack.mjs verify my-galaxy/upload
 
 双击 `my-galaxy/preview.html` 查看聊天和拆开预览。切换长提示，检查祝福语会不会盖住眼睛。输出位置请使用新的目录。
 
-| 文件 | 用途 | 尺寸 | 静态上限 |
+打开 `upload` 文件夹，按中文文件名上传到微信后台的同名栏位。旧版英文文件名仍可通过 `verify` 校验。
+
+| 微信后台栏位 | 上传文件 | 尺寸 | 静态上限 |
 | --- | --- | --- | --- |
-| `upload/cover.jpg` | 封面图 | 957 × 1278 | 500 KB |
-| `upload/pendant.png` | 拆红包时的装饰 | 1053 × 1746 | 300 KB |
-| `upload/bubble.png` | 聊天气泡的装饰 | 480 × 384 | 300 KB |
+| 封面图 | `封面图.jpg` | 957 × 1278 | 500 KB |
+| 封面挂件 | `封面挂件.png` | 1053 × 1746 | 300 KB |
+| 气泡挂件 | `气泡挂件.png` | 480 × 384 | 300 KB |
 
 只有封面图必填。脚本会回读挂件，检查气泡中间 216 行是否完全透明。整件物品的气泡取景使用 `optional/bubble-background.jpg` 试排，需平台支持更换气泡背景。若只能裁切主图，请在后台调整取景或换成独立的顶部装饰。
 

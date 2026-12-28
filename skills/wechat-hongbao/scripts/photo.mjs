@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
 import {zipSync,unzipSync} from 'fflate';
 import {deliver,normalized} from './auto.mjs';
+import {uploadNames} from './pack.mjs';
 import {css,scenes} from './preview.mjs';
 
 const base=new URL('../assets/frames/',import.meta.url);
@@ -58,9 +59,9 @@ export async function photo(input,dest,only){
     await fs.writeFile(join(dir,'plan.json'),JSON.stringify(plan,null,2)+'\n');
     reports[f.key]=await deliver(dir);
     const obj={};
-    for(const name of ['cover.jpg','bubble.png','pendant.png']){
+    for(const [kind,name] of Object.entries(uploadNames)){
       const data=await fs.readFile(join(dir,'result/upload',name));
-      files[f.name+'/'+name]=data;obj[name.split('.')[0]]=data;
+      files[f.name+'/'+name]=data;obj[kind]=data;
     }
     const {packet,chat}=scenes(obj,54);
     tiles.push('<section>'+packet+'<h2>'+f.name+'</h2>'+chat+'</section>');

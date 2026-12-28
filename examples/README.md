@@ -44,7 +44,7 @@
 | 版画锦鲤 | [试装](koi/result/preview.html) | [静态](koi/result/upload/) | [主图](koi/art.png) 和 [尾巴](koi/top.png) 同一套墨色 |
 | 纸雕喜鹊 | [试装](bird/result/preview.html) | [静态](bird/result/upload/) | [主图](bird/art.png) 和 [梅枝](bird/top.png) 同一套纸纹与折痕 |
 
-每套都有 plan.json，里面记录放置坐标。result/upload 放三张静态稿。result/optional 只在对应入口使用，尤其是整件物品的 720×264 气泡背景，须在微信后台允许更换气泡图时再用。preview.html 直接双击打开。没有账号也能看本地试装。不要将预览当上传稿。示范画面未提审，不建议原样重复申报。
+每套都有 plan.json，里面记录放置坐标。`result/upload` 内有三张静态稿，分别是 `封面图.jpg`、`封面挂件.png` 和 `气泡挂件.png`。result/optional 只在对应入口使用，尤其是整件物品的 720×264 气泡背景，须在微信后台允许更换气泡图时再用。preview.html 直接双击打开。没有账号也能看本地试装。不要将预览当上传稿。示范画面未提审，不建议原样重复申报。
 
 ## 同一款有两种聊天气泡
 
@@ -60,7 +60,7 @@
 npm ci --prefix skills/wechat-hongbao --no-fund --no-audit
 node skills/wechat-hongbao/scripts/pack.mjs build examples/machine/plan.json my-machine
 node skills/wechat-hongbao/scripts/pack.mjs verify my-machine/upload
-node skills/wechat-hongbao/scripts/sparkle.mjs my-machine/upload/pendant.png examples/machine/lights.json my-motion
+node skills/wechat-hongbao/scripts/sparkle.mjs my-machine/upload/封面挂件.png examples/machine/lights.json my-motion
 ```
 
 ## 给模型的三条整物提示

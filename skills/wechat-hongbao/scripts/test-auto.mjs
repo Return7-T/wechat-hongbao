@@ -19,7 +19,12 @@ const mock=(width,height,background='#c64931')=>sharp({create:{width,height,chan
 const verify=async(files,n)=>{
   const keys=Object.keys(files).filter(k=>/\.(jpg|png)$/.test(k));
   assert.equal(keys.length,n);
-  for(const k of keys)await inspect(files[k],k.split('/').pop().split('.')[0]);
+  const kinds={'封面图.jpg':'cover','封面挂件.png':'pendant','气泡挂件.png':'bubble'};
+  for(const k of keys){
+    const type=kinds[k.split('/').pop()];
+    assert.ok(type,'上传文件名应与微信一致 '+k);
+    await inspect(files[k],type);
+  }
 };
 try {
   const job=await idea(path('04'),{text:'只用蓝白两色，不画围巾，牛奶洒出银河',chat:'气泡只露杯子和爪子'});

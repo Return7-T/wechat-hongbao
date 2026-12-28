@@ -8,7 +8,8 @@ import {zipSync,unzipSync} from 'fflate';
 import {preview} from './preview.mjs';
 
 const specs = {cover:[957,1278,500000], pendant:[1053,1746,300000], bubble:[480,384,300000]};
-const names = {cover:'cover.jpg', pendant:'pendant.png', bubble:'bubble.png'};
+export const uploadNames = Object.freeze({cover:'封面图.jpg', pendant:'封面挂件.png', bubble:'气泡挂件.png'});
+const legacyNames = {cover:'cover.jpg', pendant:'pendant.png', bubble:'bubble.png'};
 function requireTrue(ok, msg) {if(!ok) throw Error(msg)}
 function dim(img) {return sharp(img,{limitInputPixels:60000000}).metadata()}
 const decode = (img)=>sharp(img,{limitInputPixels:60000000}).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
@@ -90,9 +91,15 @@ async function render(root,layers,type){
 
 async function checkDir(dir){
   const results={};
-  for(const [type,f] of Object.entries(names)){
-    try{results[type]=await inspect(await readFile(join(dir,f)),type)}
-    catch(e){if(type==='cover'||e.code!=='ENOENT')throw e}
+  const entries=new Set(await readdir(dir));
+  for(const [type,label] of Object.entries(uploadNames)){
+    // Also accept exports made before the switch to WeChat's field names.
+    const file=entries.has(label)?label:entries.has(legacyNames[type])?legacyNames[type]:null;
+    if(!file){
+      requireTrue(type!=='cover','缺少封面图.jpg');
+      continue;
+    }
+    results[type]=await inspect(await readFile(join(dir,file)),type);
   }
   return results;
 }
@@ -110,7 +117,7 @@ async function make(input,dir){
   for(const key of Object.keys(images))if(key!=='strip')await inspect(images[key],key);
   await empty(dir);
   const upload=join(dir,'upload');await mkdir(upload);
-  for(const [key,b] of Object.entries(images))if(key!=='strip')await writeFile(join(upload,names[key]),b,{flag:'wx'});
+  for(const [key,b] of Object.entries(images))if(key!=='strip')await writeFile(join(upload,uploadNames[key]),b,{flag:'wx'});
   const report=await checkDir(upload);
   if(images.strip){
     await mkdir(join(dir,'optional'));

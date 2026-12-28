@@ -202,6 +202,7 @@ async function bytes(cv){
  }
  throw Error('封面超过 500 KB，请换一张纹理更少的原图。')
 }
+const uploadNames={"cover":"封面图.jpg","pendant":"封面挂件.png","bubble":"气泡挂件.png"}
 async function download(all){
  if(!photo||saving||loading)return
  saving=true;locked();status('正在打包…')
@@ -211,14 +212,14 @@ async function download(all){
   const snapshots=chosen.map(f=>{const c=canvas(957,1278);paint(c,f);return [f,c]})
   for(const [f,c] of snapshots){
    const prefix=all?f.name+'/':''
-   files[prefix+'cover.jpg']=await bytes(c)
-   files[prefix+'pendant.png']=decode(f.pendant)
-   files[prefix+'bubble.png']=decode(f.bubble)
+   files[prefix+uploadNames.cover]=await bytes(c)
+   files[prefix+uploadNames.pendant]=decode(f.pendant)
+   files[prefix+uploadNames.bubble]=decode(f.bubble)
   }
   const blob=new Blob([fflate.zipSync(files,{level:0})],{type:'application/zip'})
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(all?'四款异形红包':chosen[0].name)+'.zip'
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-  status('已打包。cover 是封面，pendant 是封面挂件，bubble 是气泡挂件。')
+  status('已打包。解压后，按中文文件名上传到微信后台的同名栏位。')
  }catch(e){status(e.message,true)}finally{saving=false;locked()}
 }
 async function init(){
