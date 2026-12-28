@@ -102,7 +102,8 @@ async function empty(path){
 }
 async function make(input,dir){
   const plan=JSON.parse(await readFile(input,'utf8')),root=dirname(resolve(input));
-  if(plan.master&&(plan.cover||plan.pendant||plan.bubble))throw Error('整物模式请只指定 master、box 和 matte');
+  if(plan.master&&(plan.cover||plan.pendant))throw Error('指定 master 后不能再提供 cover 或 pendant，气泡可独立配置');
+  if(!plan.master&&(plan.guides!==undefined||plan.subjectBand!==undefined))throw Error('guides 和 subjectBand 仅适用于 master 原稿');
   const images=plan.master ? await splitObject(resolve(root,plan.master),plan,cover,encodePng) :
     {cover:await cover(resolve(root,plan.cover),plan.position)};
   for(const key of ['pendant','bubble'])if(plan[key])images[key]=await render(root,plan[key],key);

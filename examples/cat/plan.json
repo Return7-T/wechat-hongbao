@@ -1,0 +1,10 @@
+{
+  "master": "master.png",
+  "box": [3, 4, 1047, 1738],
+  "matte": "#103438",
+  "subjectBand": [33, 67, 53.4],
+  "guides": [[29.3, 26.7]],
+  "waistStart": 1240,
+  "bubble": [{"image":"peek.png","box":[251,1,206,94]}],
+  "bubbleY": 18
+}

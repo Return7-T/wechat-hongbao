@@ -1,0 +1,47 @@
+{
+  "master": "master.png",
+  "box": [
+    3,
+    4,
+    1047,
+    1738
+  ],
+  "matte": "#42171d",
+  "guides": [
+    [
+      25,
+      21
+    ],
+    [
+      31,
+      37
+    ],
+    [
+      65,
+      67
+    ]
+  ],
+  "textShade": 0.32,
+  "waistStart": 1150,
+  "bubble": [
+    {
+      "image": "peek.png",
+      "box": [
+        251,
+        1,
+        212,
+        94
+      ]
+    },
+    {
+      "image": "garland.png",
+      "box": [
+        150,
+        312,
+        255,
+        58
+      ]
+    }
+  ],
+  "bubbleY": 20
+}

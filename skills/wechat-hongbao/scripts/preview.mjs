@@ -38,7 +38,7 @@ export function scenes(img,vertical=50) {
 export function preview(img,vertical){
   const {packet,chat}=scenes(img,vertical);
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>异形红包 · 本地预览</title><style>
-  ${css}
+${css}
   body{background:#f5f0e8;color:#2e2721;font:16px/1.75 -apple-system,"PingFang SC",sans-serif;padding:24px 3vw;margin:auto;max-width:900px}h1{font-size:25px;margin:0}p{color:#746b62;font-size:14px}main{display:flex;justify-content:space-evenly;align-items:center;gap:40px;flex-wrap:wrap;margin-top:32px}section{width:min(340px,95vw);text-align:center}section+section{width:min(340px,95vw)}button{font:inherit;border:none;background:#9a2d20;color:white;padding:6px 14px;border-radius:8px;cursor:pointer;margin:3px}button[aria-pressed=true]{background:#3f392f}details{margin-top:24px}summary{cursor:pointer}details img{width:30%;background:repeating-conic-gradient(#dcd8d0 0 25%,#fff 0 50%) 0/14px 14px}h2{font-size:14px;font-weight:500;color:#766654}
   </style><body><h1>红包试装</h1><p>按模板模拟。文字和「开」只用于试装。气泡位置、文字换行与遮挡以微信手机预览为准。</p>
   <nav><button data-switch="off">隐藏挂件</button><button data-switch="long">长提示</button><button data-switch="clean">隐藏界面</button></nav>
