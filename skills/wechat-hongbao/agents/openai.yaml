@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信异形红包"
+  short_description: "从原图提取造型与材质，制作微信红包封面、透明挂件和聊天气泡并检查导出文件"
+  default_prompt: "用 $wechat-hongbao 把这张图做成一套风格一致的微信异形红包，给我看拆开和聊天预览。"

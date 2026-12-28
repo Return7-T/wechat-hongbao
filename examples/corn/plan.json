@@ -1,0 +1,11 @@
+{
+  "master": "master.png",
+  "box": [
+    10,
+    4,
+    1033,
+    1738
+  ],
+  "matte": "#b3420f",
+  "textShade": 0.5
+}

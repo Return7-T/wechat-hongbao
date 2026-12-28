@@ -1,0 +1,9 @@
+{
+  "name":"wechat-hongbao",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Local WeChat red packet cover and transparent decoration layout, preview and validation",
+  "license":"MIT",
+  "engines":{"node":">=20"},
+  "dependencies":{"sharp":"0.34.5","fflate":"0.8.2"}
+}

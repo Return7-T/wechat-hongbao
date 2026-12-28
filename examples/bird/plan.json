@@ -1,0 +1,26 @@
+{
+  "cover": "art.png",
+  "pendant": [
+    {
+      "image": "top.png",
+      "box": [
+        2,
+        3,
+        913,
+        248
+      ]
+    }
+  ],
+  "bubble": [
+    {
+      "image": "top.png",
+      "box": [
+        29,
+        3,
+        403,
+        92
+      ]
+    }
+  ],
+  "bubbleY": 7
+}
